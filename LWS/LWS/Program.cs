@@ -14,7 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 var hasher = new PasswordHasher<string>();
 
 builder.Configuration["Admin:Email"] = "abrar9927@gmail.com";
-builder.Configuration["Admin:Password"] =hasher.HashPassword("Admin", "Khan_9927");
+builder.Configuration["Admin:Password"] =hasher.HashPassword("Admin", "56&,WR5PQyzM");
 
 
 

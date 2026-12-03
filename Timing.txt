@@ -1,1 +1,9 @@
 start -> 20/11/2026
+
+
+cd D:\Dotnet_Projects\LWS\LWS\LWS
+dotnet run
+
+
+cd D:\Dotnet_Projects\LWS.UI\LWS.UI
+npm run dev
