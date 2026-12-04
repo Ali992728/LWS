@@ -13,8 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
 //setting admin creds
 var hasher = new PasswordHasher<string>();
 
-builder.Configuration["Admin:Email"] = "abrar9927@gmail.com";
-builder.Configuration["Admin:Password"] =hasher.HashPassword("Admin", "56&,WR5PQyzM");
+builder.Configuration["Admin:Email"] = "********@gmail.com";
+builder.Configuration["Admin:Password"] =hasher.HashPassword("Admin", "********");
 
 
 
