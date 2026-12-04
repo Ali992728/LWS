@@ -29,7 +29,7 @@ namespace LWS.Services
                 new Claim(ClaimTypes.Role,role) 
             };
 
-            var key= new SymmetricSecurityKey(Encoding.UTF8.GetBytes("h<#@B2SRZ<?M.@&/Aa^pfz.)0(PunsODR)!$*El$)qlhurFt{AOJG3$r!*y:e0F@"));
+            var key= new SymmetricSecurityKey(Encoding.UTF8.GetBytes("****************************"));
 
             var creds= new SigningCredentials(key, SecurityAlgorithms.HmacSha384);
 
