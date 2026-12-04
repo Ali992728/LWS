@@ -20,7 +20,7 @@ builder.Configuration["Admin:Password"] =hasher.HashPassword("Admin", "56&,WR5PQ
 
 
 
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("MyConnection")));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("MonsterASPConnection")));
 
 
 builder.Services.AddAuthentication(options=>
@@ -51,11 +51,27 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ILaptopService, LaptopService>();
 
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowLWSFrontend", policy =>
+    {
+        policy.WithOrigins("https://lws-ui.onrender.com")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 
+
 app.UseHttpsRedirection();
+
+app.UseCors("AllowLWSFrontend");
 
 app.UseAuthentication();
 
